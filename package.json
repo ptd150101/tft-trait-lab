@@ -1,0 +1,1 @@
+{"name":"tft-trait-lab","private":true,"version":"0.3.0","scripts":{"desktop":"tauri dev","build":"tauri build --no-bundle"},"devDependencies":{"@tauri-apps/cli":"^2.0.0"}}

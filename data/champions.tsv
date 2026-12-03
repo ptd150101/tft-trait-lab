@@ -1,0 +1,95 @@
+# name|cost|role|locked|traits (semicolon separated)
+Elise|1|AP Tank|0|Ionic Spark;Frontman
+Gnar|1|Hybrid Specialist|0|Pentakill;Trickshot
+Katarina|1|AP Fighter|0|Classical;Slayer
+Kayn|1|AD Fighter|0|Heartsteel;Slayer
+Kennen|1|AP Tank|0|True Damage;Bodyguard
+Kobuko|1|AP Tank|1|Hyperpop;Frontman
+Lillia|1|AP Tank|0|K/DA;Bodyguard
+Neeko|1|AP Caster|0|K/DA;Encore;Prodigy
+Olaf|1|AD Tank|0|Pentakill;Rock;Juggernaut
+Sett|1|AD Tank|0|Heartsteel;Frontman
+Taric|1|AP Tank|0|Beach Pop;Juggernaut
+Varus|1|AD Caster|0|Rock;Encore
+Yunara|1|AD Marksman|0|Ionic Spark;Swiftstriker
+Ziggs|1|AP Marksman|0|Hyperpop;Arcanist;Swiftstriker
+Zoe|1|AP Caster|0|Beach Pop;Arcanist
+Annie|2|AP Tank|0|Ionic Spark;Arcanist;Juggernaut
+Ashe|2|AD Marksman|1|Beach Pop;Swiftstriker
+Camille|2|AD Fighter|0|Rock;Slayer
+Ezreal|2|AD Caster|0|Heartsteel;Encore
+Gragas|2|AP Tank|0|K/DA;Juggernaut
+Illaoi|2|AP Tank|0|Illbeats;Frontman
+Jax|2|AP Fighter|0|EDM;Bodyguard;Swiftstriker
+Karthus|2|AP Caster|0|Pentakill;Arcanist
+Lucian|2|AD Caster|0|Jazz;Hitmaker;Encore
+Lulu|2|AP Caster|1|Hyperpop;Choreographer
+Lux|2|AP Caster|0|Ionic Spark;Prodigy
+Nasus|2|AP Tank|1|Classical;Bodyguard
+Qiyana|2|AD Fighter|0|True Damage;Renegade
+Renata Glasc|2|AP Caster|1|Classical;Choreographer
+Renekton|2|AD Tank|0|Beach Pop;Frontman
+Samira|2|AD Caster|1|Classical;Renegade;Trickshot
+Seraphine|2|AP Caster|1|Indie
+Tristana|2|AD Caster|1|Hyperpop;Hitmaker
+Amumu|3|AP Tank|0|Emo
+Bard|3|AP Marksman|0|Jazz;Swiftstriker
+Braum|3|AP Tank|0|Illbeats;Juggernaut
+Briar|3|AD Assassin|0|Ionic Spark;Slayer
+Draven|3|AD Caster|0|Illbeats;Trickshot
+Ekko|3|AP Tank|0|True Damage;Juggernaut;Prodigy
+Evelynn|3|AP Fighter|1|K/DA;Renegade
+Galio|3|AP Tank|1|Jazz;Frontman
+K'Sante|3|AD Tank|0|Heartsteel;Bodyguard
+Kai'Sa|3|AD Marksman|0|K/DA;Trickshot
+Malzahar|3|AP Caster|0|Composer;Prodigy
+Senna|3|AD Caster|0|True Damage;Hitmaker
+Swain|3|AP Tank|0|Rock;Arcanist;Frontman
+Syndra|3|AP Caster|1|Beach Pop;Choreographer
+Tibbers|3|AD Tank|1|Ionic Spark;Bodyguard
+Viego|3|AD Fighter|0|Pentakill;Choreographer;Slayer
+Ahri|4|AP Caster|0|K/DA;Choreographer
+Alistar|4|AP Tank|1|Country
+Alune|4|AP Caster|1|Heartsteel;Manager;Prodigy
+Aurora|4|AP Caster|0|Ionic Spark;Renegade
+Garen|4|AD Tank|0|Synthwave;Choreographer
+Graves|4|AD Fighter|0|Beach Pop;Renegade
+Jhin|4|AD Specialist|0|Classical;Encore
+Jinx|4|AD Marksman|1|Ionic Spark;Hitmaker
+Kayle|4|AP Marksman|1|Pentakill;Swiftstriker
+Leona|4|AP Tank|0|K/DA;Bodyguard;Manager
+Locke|4|AP Assassin|0|Rock;Swiftstriker
+Mel|4|AP Caster|0|R&B;Arcanist
+Shyvana|4|AP Tank|0|Ionic Spark;Frontman
+Thresh|4|AP Tank|1|Classical;Frontman
+Vayne|4|AD Marksman|1|Rock;Trickshot
+Wukong|4|AD Tank|1|Gu Feng
+Xayah|4|AD Caster|0|Gu Feng;Hitmaker
+Yasuo|4|AD Fighter|1|True Damage;Slayer
+Yone|4|AD Fighter|0|Heartsteel;Slayer
+Yorick|4|AP Tank|0|Pentakill;Juggernaut
+Yuumi|4|AP Caster|0|Illbeats;Encore
+Zac|4|AP Tank|1|Beach Pop;Juggernaut
+Akali (K/DA)|5|AD Assassin|1|K/DA
+Akali (True Damage)|5|AP Fighter|1|True Damage;Freestyle
+Aphelios|5|AD Marksman|1|Heartsteel
+Dr. Mundo|5|AP Tank|0|Record Mogul;Manager
+Gwen|5|AP Fighter|1|Ionic Spark;Melodic Heart
+Janna|5|AP Caster|1|Windblessed;Gu Feng;Prodigy
+Lee Sin|5|AD Fighter|1|Gu Feng
+Miss Fortune|5|AD Caster|0|8-Bit;Hitmaker
+Mordekaiser|5|AP Fighter|1|Pentakill
+Nidalee|5|AP Fighter|0|Mariachi;Choreographer
+Nunu & Willump|5|AP Specialist|0|Disco;Frontman
+Pyke|5|AD Fighter|1|Rock;Renegade
+Rell|5|AP Tank|0|R&B;Beat Master
+Taliyah|5|AP Caster|1|Beach Pop;Encore
+Teemo|5|AP Caster|1|Hyperpop;Hype Man
+Twisted Fate|5|AP Marksman|0|Tango;Trickshot
+Vi|5|AD Fighter|0|EDM;Juggernaut
+Vladimir|5|AP Fighter|1|Classical;Arcanist
+Zeri|5|AD Caster|0|Goth;Swiftstriker
+Baron Nashor|7|AD Fighter|1|One Monster Band
+Rakan|7|AP Assassin|1|Boy Band;Choreographer
+Smeech|7|AD Specialist|1|Jazz;Slayer
+Sona|7|AP Specialist|1|Producer;Collab

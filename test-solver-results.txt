@@ -1,0 +1,13 @@
+test_data (test_solver.SolverTests.test_data) ... ok
+test_invalid_emblems (test_solver.SolverTests.test_invalid_emblems) ... ok
+test_kda_stars (test_solver.SolverTests.test_kda_stars) ... ok
+test_multi_emblem (test_solver.SolverTests.test_multi_emblem) ... ok
+test_slot_limit (test_solver.SolverTests.test_slot_limit) ... ok
+test_top (test_solver.SolverTests.test_top) ... ok
+test_unlocked (test_solver.SolverTests.test_unlocked) ... ok
+test_zeri_rell (test_solver.SolverTests.test_zeri_rell) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.990s
+
+OK

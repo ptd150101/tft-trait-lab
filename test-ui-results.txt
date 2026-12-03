@@ -1,0 +1,2 @@
+PASS: 94 avatar elements, loaded test image, board and trait portraits, search, select carry/tank, real solve, 10 traits, Smeech unlock, 3 alternatives, no solve-button shift, unlocked/required Smeech, add emblem, reset, responsive overflow, no JS errors.
+CDP Performance metrics: 36
