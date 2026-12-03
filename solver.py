@@ -68,7 +68,8 @@ def optimize(a):
     pool={n:u for n,u in UNITS.items() if n not in banned and n!='Sona' and (not u['locked'] or n in unlocked) and a.level>=level_gate.get(n,1)}
     if required-pool.keys(): raise ValueError('Required but unavailable (unlock/ban/level/unsupported): '+', '.join(sorted(required-pool.keys())))
     m=Model()
-    # 100000 dominates every secondary weight within supported board sizes.
+    # Lexicographic weights: one active trait > all Jazz bonuses and secondary scores.
+    # One Jazz tier > all ordinary secondary scores (bounded by the supported board size).
     x={n:m.var(lo=int(n in required),score=u['cost']*2 + (4 if 'Tank' in u['role'] else 0) - (2 if u['locked'] else 0)) for n,u in pool.items()}
     m.add({x[n]:2 if n=='Baron Nashor' else 1 for n in pool},a.slots,a.slots)
     m.add({x[n]:1 for n,u in pool.items() if 'Tank' in u['role'] and n!=carry},a.min_tanks)
@@ -99,13 +100,14 @@ def optimize(a):
             w=100000 if b==info['tiers'][0] else 3
             for n in (carry,tank):
                 if n and t in pool[n]['traits']: w+=15
-            if t=='Jazz': w+=8
+            if t=='Jazz' and a.jazz_mode!='off': w+=10000
             if t=='R&B' and tank=='Rell': w+=15
             j=m.var(hi=int(cap>=b),score=w); y[t,b]=j
             m.add({**terms,j:-b},lo=0)
             m.add({**terms,j:-max(0,cap-b+1)},hi=b-1)
     active={y[t,info['tiers'][0]]:1 for t,info in TRAITS.items()}
     if a.min_traits: m.add(active,lo=a.min_traits)
+    if a.jazz_mode=='require': m.add({y['Jazz',TRAITS['Jazz']['tiers'][0]]:1},1,1)
     if a.require_core_traits:
         for n in (carry,tank):
             if not n: continue
@@ -135,7 +137,7 @@ def optimize(a):
         assert len(traits)==sum(vals[j] for j in active)
         assert sum(len(v) for v in assigned.values())==sum(emblems.values())
         tank_name=tank or max((n for n in selected if 'Tank' in pool[n]['role'] and n!=carry),key=lambda n:(pool[n]['cost'],stars[n]))
-        result=dict(trait_count=len(traits),optimal=r.status==0,solver_status=int(r.status),seconds=round(monotonic()-start,2),carry=carry,tank=tank_name,units=[dict(name=n,**pool[n],stars=stars[n],emblems=assigned[n]) for n in selected],traits=traits,unique_traits=sorted({t for n in selected for t in pool[n]['traits'] if t not in TRAITS and t!='Collab'}),smeech_unlock_eligible=a.level>=9 and len(traits)>=9 and 'Smeech' not in selected,objective_gap=float(getattr(r,'mip_gap',0) or 0))
+        result=dict(jazz_tier=next((t['tier'] for t in traits if t['name']=='Jazz'),0),trait_count=len(traits),optimal=r.status==0,solver_status=int(r.status),seconds=round(monotonic()-start,2),carry=carry,tank=tank_name,units=[dict(name=n,**pool[n],stars=stars[n],emblems=assigned[n]) for n in selected],traits=traits,unique_traits=sorted({t for n in selected for t in pool[n]['traits'] if t not in TRAITS and t!='Collab'}),smeech_unlock_eligible=a.level>=9 and len(traits)>=9 and 'Smeech' not in selected,objective_gap=float(getattr(r,'mip_gap',0) or 0))
         results.append(result)
         # Exclude same roster; next result must use a different set of champions.
         m.add({x[n]:1 for n in selected},hi=len(selected)-1)
@@ -145,6 +147,7 @@ def parser():
     p=argparse.ArgumentParser(description='TFT Set 19.1 MILP optimizer. English names, comma-separated lists.')
     p.add_argument('--level',type=int,default=9); p.add_argument('--slots',type=int,default=None,help='Actual board capacity; defaults to level')
     for opt,helptext in [('carry','Fixed carry'),('tank','Fixed tank; empty = auto'),('emblems','Hitmaker@Zeri,Jazz (optional pinned carrier)'),('unlocked','Unlocked names, or all; default excludes locked'),('ban','Excluded names'),('require','Additional required names'),('stars','Neeko=2,Leona=1'),('items','Zeri=2 (occupied non-emblem item slots)')]: p.add_argument('--'+opt,default='',help=helptext)
+    p.add_argument('--jazz-mode',choices=['off','prefer','require'],default='prefer',help='Prefer Jazz tiers among equally diverse boards, require active Jazz, or disable the bonus')
     p.add_argument('--default-stars',type=int,default=2); p.add_argument('--min-tanks',type=int,default=2); p.add_argument('--min-traits',type=int,default=0); p.add_argument('--top',type=int,default=1); p.add_argument('--seconds',type=float,default=20,help='Time limit per board'); p.add_argument('--require-core-traits',action='store_true'); p.add_argument('--allow-ap-hitmaker',action='store_true'); p.add_argument('--json',action='store_true'); p.add_argument('--list',choices=['champions','emblems','traits']); return p
 
 def main():

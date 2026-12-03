@@ -36,6 +36,20 @@ class SolverTests(unittest.TestCase):
         r=solve('--carry','Zeri','--tank','Rell','--emblems','Hitmaker@Zeri','--top','2')
         self.assertEqual(len(r),2)
         self.assertNotEqual({u['name'] for u in r[0]['units']},{u['name'] for u in r[1]['units']})
+    def test_jazz_preference(self):
+        base=('--carry','Zeri','--tank','Rell','--emblems','Hitmaker@Zeri','--require-core-traits')
+        off=solve(*base,'--jazz-mode','off')[0]
+        prefer=solve(*base,'--jazz-mode','prefer')[0]
+        self.assertTrue(off['optimal'] and prefer['optimal'])
+        self.assertEqual(off['trait_count'],prefer['trait_count'])
+        self.assertGreaterEqual(prefer['jazz_tier'],off['jazz_tier'])
+        self.assertGreaterEqual(prefer['jazz_tier'],2)
+    def test_jazz_required(self):
+        r=solve('--carry','Zeri','--tank','Rell','--emblems','Hitmaker@Zeri','--jazz-mode','require','--top','2')
+        self.assertEqual(len(r),2)
+        self.assertTrue(all(b['jazz_tier']>=2 for b in r))
+        with self.assertRaises(ValueError):
+            solve('--level','2','--require','Zeri,Rell','--min-tanks','1','--jazz-mode','require')
     def test_multi_emblem(self):
         r=solve('--carry','Zeri','--tank','Rell','--emblems','Hitmaker@Zeri,Jazz,Manager,Prodigy','--items','Zeri=2,Rell=3','--unlocked','Smeech','--require','Smeech')[0]
         u={u['name']:u for u in r['units']}

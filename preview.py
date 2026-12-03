@@ -13,6 +13,8 @@ class Handler(SimpleHTTPRequestHandler):
             r=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
             a=parser().parse_args([])
             for k in ['level','slots','carry','tank','default_stars','min_tanks','min_traits','top','seconds','require_core_traits']: setattr(a,k,r[k])
+            a.jazz_mode=r.get('jazz_mode','prefer')
+            if a.jazz_mode not in ('off','prefer','require'): raise ValueError('Invalid Jazz mode')
             for k in ['emblems','unlocked','ban','require','items','stars']: setattr(a,k,','.join(r[k]))
             body=optimize(a); code=200
         except Exception as e: body={'error':str(e)}; code=400

@@ -44,11 +44,11 @@ npm run desktop
 4. Mở nâng cao để chọn số sao mặc định/ghi đè, số đồ thường carry/tank, số tank tối thiểu, số phương án và số hệ tối thiểu. Mặc định 2 đồ thường carry, 3 đồ thường tank, toàn bộ tướng 2 sao; sửa theo thực tế.
 5. Bấm Tối ưu đội hình. Xem các phương án, hệ thường, phân bổ ấn, và điều kiện mở Smeech. Khi đã mở Smeech, đánh dấu nó trong danh sách đã mở khóa rồi thêm vào danh sách bắt buộc nếu muốn.
 
-Solver chạy bất đồng bộ ở desktop. Không tự chạy khi thay đổi input; bấm lại để tránh CPU chạy nhiều lần. Chỉ gọi tối ưu trên máy local, không kết nối game client. Solver tối ưu số hệ trước, điểm phụ chất lượng sau; không đảm bảo sức mạnh meta, vị trí chỉ gợi ý theo vai trò. Không tính Collab, không hỗ trợ Sona chọn band. Không mô phỏng mở khóa hoặc ấn tương lai. Đọc `solver.py` để xem các ràng buộc. Dữ liệu `data/*.tsv` và `ui/data.js` cần đồng bộ khi cập nhật patch (`python sync_data.py`).
+Solver chạy bất đồng bộ ở desktop. Không tự chạy khi thay đổi input; bấm lại để tránh CPU chạy nhiều lần. Chỉ gọi tối ưu trên máy local, không kết nối game client. Solver tối ưu số hệ trước, sau đó ưu tiên mốc Jazz cao nhất (mặc định), rồi điểm phụ chất lượng. Chọn **Bắt buộc kích Jazz** để chỉ nhận đội hình có Jazz, kể cả khi phải giảm số hệ; chọn **Không ưu tiên** để bỏ điểm thưởng Jazz. CLI: `--jazz-mode prefer|require|off`; không đảm bảo sức mạnh meta, vị trí chỉ gợi ý theo vai trò. Không tính Collab, không hỗ trợ Sona chọn band. Không mô phỏng mở khóa hoặc ấn tương lai. Đọc `solver.py` để xem các ràng buộc. Dữ liệu `data/*.tsv` và `ui/data.js` cần đồng bộ khi cập nhật patch (`python sync_data.py`).
 
 ## Kiểm thử
 
-- `python -m unittest -v test_solver.py`: 8 test solver.
+- `python -m unittest -v test_solver.py`: 10 test solver (gồm ưu tiên và bắt buộc Jazz).
 - `python test_ui.py`: test Playwright Chromium qua bridge gọi HTTP preview thật; trình duyệt trong môi trường tạo file chặn điều hướng localhost nên HTML được nạp trực tiếp và IPC bridge được thay bằng HTTP qua Python. Có CDP Performance metrics. Test này không xác nhận native Tauri IPC. Cần cài playwright và chỉnh đường dẫn Chromium theo máy nếu chạy lại.
 - Test Playwright dùng PNG fixture để kiểm tra 94 phần tử avatar, tải ảnh, ảnh trên đội hình và tộc hệ. Không phải test ảnh Riot thật; bản này không kèm screenshot cũ.
 
