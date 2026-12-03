@@ -55,3 +55,9 @@ Solver chạy bất đồng bộ ở desktop. Không tự chạy khi thay đổi
 ## Ảnh tướng
 
 Script `sync_portraits.py` lấy manifest TFT Set 19 từ Riot Data Dragon, dùng trường `image.icon` theo tài liệu chính thức https://developer.riotgames.com/docs/tft, tải PNG vào `ui/portraits/` và lưu manifest `ui/portraits.js`. Hai script khởi động tự gọi script này; khi đã tải đủ ảnh sẽ không cần Internet. Nếu CDN không truy cập được, avatar dùng silhouette trung tính; chạy lại script để thử tải ảnh còn thiếu. Không dùng ảnh LoL hoặc mùa cũ thay thế. Môi trường tạo source không truy cập được CDN nên ZIP chưa chứa ảnh Riot, và chưa xác minh trực tiếp đủ 94 ảnh.
+
+### Tên tộc hệ tiếng Việt
+
+Giao diện sử dụng tên tộc hệ theo bản Việt hóa mùa 19.1; những tên riêng như Hitmaker, Jazz và Heartsteel được giữ nguyên. Có thể tìm kiếm bằng tiếng Việt có dấu, không dấu hoặc tên gốc. Solver vẫn sử dụng ID tiếng Anh.
+
+Nguồn đối chiếu: [VNG/Riot — Tổng quan mùa 19](https://dtcl.vnggames.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/), [TFT Analytics — Tộc hệ mùa 19](https://tftanalytics.com/vi/traits). Các tên không xuất hiện trong bài tổng quan chính thức được đối chiếu với danh mục tiếng Việt của TFT Analytics; chưa xác nhận trực tiếp toàn bộ tên trong client game.

@@ -23,13 +23,16 @@ try:
         html=html.replace('<script defer src="data.js"></script><script defer src="portraits.js"></script><script defer src="app.js"></script>','')
         html=html.replace('</body>','<script>window.__TAURI__={core:{invoke:(cmd,payload)=>window.solve_bridge(cmd,payload)}};</script><script>'+(ROOT/'ui/data.js').read_text()+'</script><script>window.TFT_PORTRAITS=Object.fromEntries(Object.keys(window.TFT_DATA.units).map(n=>[n,"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII="]));</script><script>'+(ROOT/'ui/app.js').read_text()+'</script></body>')
         page.set_content(html)
-        page.locator('#pick-carry').click(); assert page.locator('#catalog img').count()==94; page.locator('#search').fill('Zeri'); assert page.locator('#catalog button').count()==1
+        page.locator('#pick-carry').click(); assert page.locator('#catalog img').count()==94; page.locator('#search').fill('ve si'); assert page.locator('#catalog button').count()>0; assert 'Vệ Sĩ' in page.locator('#catalog').inner_text(); assert 'Bodyguard' not in page.locator('#catalog').inner_text(); page.locator('#search').fill('Zeri'); assert page.locator('#catalog button').count()==1
         page.wait_for_function("document.querySelector('#catalog img').naturalWidth > 0")
         page.locator('#catalog button').click();assert 'Zeri' in page.locator('#pick-carry').inner_text()
         page.locator('#pick-tank').click();page.locator('#search').fill('Rell');page.locator('#catalog button').click()
         before=page.locator('#solve').bounding_box();page.locator('#solve').click();page.wait_for_function("document.querySelector('#metric-traits').textContent==='10'",timeout=60000)
         assert page.locator('#board .unit').count()==9
         assert page.locator('#traits .trait-row').count()==10
+        assert 'Tốc Kích' in page.locator('#traits').inner_text()
+        assert 'Swiftstriker' not in page.locator('#traits').inner_text()
+        assert page.locator('#emblems select[aria-label="Loại ấn 1"] option:checked').inner_text()=='Ấn Hitmaker'
         assert 'Hitmaker' in page.locator('#assignments').inner_text()
         assert page.locator('#results-tabs button').count()==3
         assert page.locator('#metric-smeech').inner_text()=='Đủ mốc'
@@ -42,7 +45,7 @@ try:
         page.locator('#pick-required').click();page.locator('#search').fill('Smeech');page.locator('#catalog button').click();page.locator('#done-picker').click()
         page.locator('#add-emblem').click();page.locator('#emblems select[aria-label="Loại ấn 2"]').select_option('Manager')
         page.locator('#solve').click();page.wait_for_function("document.querySelector('#metric-smeech').textContent==='Đã có'",timeout=60000)
-        assert 'Smeech' in page.locator('#board').inner_text();assert 'Manager' in page.locator('#assignments').inner_text()
+        assert 'Smeech' in page.locator('#board').inner_text();assert 'Quản Lý' in page.locator('#assignments').inner_text()
         page.locator('#reset').click();assert page.locator('#metric-traits').inner_text()=='—'
         page.set_viewport_size({'width':800,'height':700});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
