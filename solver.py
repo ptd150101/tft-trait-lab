@@ -67,6 +67,17 @@ def optimize(a):
     level_gate={'Smeech':9,'Rakan':8,'Sona':10,'Vladimir':8,'Galio':7,'Alistar':7,'Alune':7,'Jinx':7,'Kayle':7,'Vayne':7,'Yasuo':7,'Zac':7,'Pyke':7}
     pool={n:u for n,u in UNITS.items() if n not in banned and n!='Sona' and (not u['locked'] or n in unlocked) and a.level>=level_gate.get(n,1)}
     if required-pool.keys(): raise ValueError('Required but unavailable (unlock/ban/level/unsupported): '+', '.join(sorted(required-pool.keys())))
+    # Validate pinned emblems before building the model, so invalid equipment
+    # configurations report the precise cause instead of a generic solver error.
+    pinned_counts=Counter(n for n,t in fixed)
+    for n,count in sorted(pinned_counts.items()):
+        if items[n]+count>3:
+            raise ValueError(f'{n}: {items[n]} đồ thường + {count} ấn vượt quá 3 ô trang bị. Giảm số đồ thường xuống tối đa {3-count} hoặc chuyển ấn sang tướng khác.')
+    for n,t in sorted(fixed):
+        if t in pool[n]['traits']:
+            raise ValueError(f'{n} đã có sẵn hệ {t}, không thể gắn ấn cùng hệ.')
+        if t=='Hitmaker' and not pool[n]['role'].startswith('AD') and not a.allow_ap_hitmaker:
+            raise ValueError(f'{n} không phải tướng sát thương vật lý (AD). Hãy chọn tướng AD cầm Ấn Hitmaker.')
     m=Model()
     # Lexicographic weights: one active trait > all Jazz bonuses and secondary scores.
     # One Jazz tier > all ordinary secondary scores (bounded by the supported board size).

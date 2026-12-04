@@ -50,6 +50,21 @@ class SolverTests(unittest.TestCase):
         self.assertTrue(all(b['jazz_tier']>=2 for b in r))
         with self.assertRaises(ValueError):
             solve('--level','2','--require','Zeri,Rell','--min-tanks','1','--jazz-mode','require')
+    def test_jhin_three_emblems(self):
+        base=('--level','9','--carry','Jhin','--emblems','Hitmaker@Jhin,Slayer,Classical','--ban','Alune','--require-core-traits')
+        r=solve(*base,'--items','Jhin=2')[0]
+        self.assertTrue(r['optimal']); self.assertEqual(r['trait_count'],12)
+        self.assertGreaterEqual(r['jazz_tier'],2)
+        self.assertEqual(next(u for u in r['units'] if u['name']=='Jhin')['emblems'],['Hitmaker'])
+        with self.assertRaisesRegex(ValueError,r'Jhin: 3 đồ thường \+ 1 ấn.*tối đa 2'):
+            solve(*base,'--items','Jhin=3')
+    def test_pinned_emblem_errors(self):
+        with self.assertRaisesRegex(ValueError,r'Jhin: 2 đồ thường \+ 2 ấn.*tối đa 1'):
+            solve('--carry','Jhin','--items','Jhin=2','--emblems','Hitmaker@Jhin,Slayer@Jhin')
+        with self.assertRaisesRegex(ValueError,'Jhin đã có sẵn hệ Classical'):
+            solve('--carry','Jhin','--emblems','Classical@Jhin')
+        with self.assertRaisesRegex(ValueError,'Bard không phải tướng sát thương vật lý'):
+            solve('--emblems','Hitmaker@Bard')
     def test_multi_emblem(self):
         r=solve('--carry','Zeri','--tank','Rell','--emblems','Hitmaker@Zeri,Jazz,Manager,Prodigy','--items','Zeri=2,Rell=3','--unlocked','Smeech','--require','Smeech')[0]
         u={u['name']:u for u in r['units']}
